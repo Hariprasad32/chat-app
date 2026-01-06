@@ -6,7 +6,7 @@ import app from './app.js'
 dotenv.config();
 connectdb();
 
-app.use(express.json());
+// app.use(express.json());
 
 
 app.listen(5400,()=>{

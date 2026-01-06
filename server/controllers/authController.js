@@ -11,10 +11,16 @@ function validateEmail(email) {
   return regex.test(email)
 }
 
+function validateUsername(username) {
+    const regex = /^[a-zA-Z0-9_]{3,20}$/
+    return regex.test(username)
+}
 
 export const registerUser = async (req,res) => {
+console.log("req reched")
     try {
         const {username,email,password} = req.body;
+        console.log(req.body)
 
         if(!validatePassword(password)) {
             return res.status(400).json({message:"Password must be at least 8 characters and include uppercase, lowercase, number, and symbol"})
@@ -24,6 +30,9 @@ export const registerUser = async (req,res) => {
             return res.status(400).json({message:"invalid email"})
         }
 
+        if(!validateUsername(username)) {
+            return res.status(400).json({message:"Username must be 3–20 characters and can only include letters, numbers, and underscores"})
+        }
 
         const userExists = await User.findOne({email})
 
@@ -32,8 +41,9 @@ export const registerUser = async (req,res) => {
             console.log("request reached here 2")
             return res.status(400).json({message:"User already exists"});
         }
+        console.log("creating user....");
         
-        const user = await User.create({username,email,password})
+        const user = await User.create({username:username,email:email,password:password})
 
         res.status(201).json({
             message:"User registerd successfully",
